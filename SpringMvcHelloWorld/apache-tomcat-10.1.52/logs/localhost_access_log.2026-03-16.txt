@@ -1,0 +1,4 @@
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:09:02 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 1588
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:09:11 +0545] "GET /SpringMvcHelloWorld/home HTTP/1.1" 200 6183
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:09:11 +0545] "GET /SpringMvcHelloWorld/style.css HTTP/1.1" 404 760
+0:0:0:0:0:0:0:1 - - [16/Mar/2026:08:09:11 +0545] "GET /SpringMvcHelloWorld/img/10181722-uhd_4096_2160_25fps.mp4 HTTP/1.1" 404 791

@@ -1,0 +1,10 @@
+@echo off
+
+call mvn clean package
+if %ERRORLEVEL% neq 0 (
+    echo Build failed!
+    pause
+    exit /b 1
+)
+
+copy /Y "target\SpringMvcHelloWorld.war" "C:\Users\Dell\Documents\SpringMvcHelloWorld\SpringMvcHelloWorld\apache-tomcat-10.1.52\webapps\SpringMvcHelloWorld.war"
