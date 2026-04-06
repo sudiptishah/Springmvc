@@ -1,54 +1,25 @@
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>User Registration</title>
-
-<link rel="stylesheet" href="resources/style.css">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-
 <body>
+    <div class="card">
+        <h1>Sign Up</h1>
+        <form action="${pageContext.request.contextPath}/signup" method="post">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
 
-<div class="container mt-5">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
 
-<h2>User Registration</h2>
-
-<form:form action="register" method="post" modelAttribute="user">
-
-<div class="mb-3">
-<label>First Name</label>
-<form:input path="firstName" class="form-control"/>
-</div>
-
-<div class="mb-3">
-<label>Last Name</label>
-<form:input path="lastName" class="form-control"/>
-</div>
-
-<div class="mb-3">
-<label>Email</label>
-<form:input path="email" class="form-control"/>
-</div>
-
-<div class="mb-3">
-<label>Phone</label>
-<form:input path="phone" class="form-control"/>
-</div>
-
-<div class="mb-3">
-<label>Password</label>
-<form:password path="password" class="form-control"/>
-</div>
-
-<button type="submit" class="btn btn-primary">Register</button>
-
-</form:form>
-
-</div>
-
+            <button type="submit">Submit</button>
+        </form>
+    </div>
 </body>
 </html>
