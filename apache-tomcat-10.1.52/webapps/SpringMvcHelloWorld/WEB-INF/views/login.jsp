@@ -1,20 +1,34 @@
-<!-- <%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Login</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
-<body style="background:#D6F0FF;">
-<div class="container mt-5 p-4" style="background:#A0D8FF; border-radius:10px; width:300px;">
-<h2 class="text-center mb-4">Login</h2>
-<form action="login" method="post">
-<input type="email" name="email" placeholder="Email" class="form-control mb-3" required/>
-<input type="password" name="password" placeholder="Password" class="form-control mb-3" required/>
-<button type="submit" class="btn btn-primary w-100">Login</button>
-</form>
-<div class="text-danger text-center mt-2">${error}</div>
-<a href="userRegister" class="d-block text-center mt-3">Create new account</a>
-</div>
+<body>
+    <div class="card">
+        <h1>Sign In</h1>
+
+        <% if (request.getAttribute("errorMessage") != null) { %>
+            <p style="color: red;">${errorMessage}</p>
+        <% } %>
+
+        <form action="${pageContext.request.contextPath}/login" method="post">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 15px;">
+            Don't have an account? <a href="${pageContext.request.contextPath}/signup">Create one free</a>
+        </p>
+    </div>
 </body>
-</html> -->
+</html>

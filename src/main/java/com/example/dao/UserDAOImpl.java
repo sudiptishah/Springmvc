@@ -1,9 +1,6 @@
 package com.example.dao;
 
-import java.sql.PreparedStatement;
-import java.sql.Statement;
-import java.util.List;
-
+import com.example.dto.UserDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -12,8 +9,15 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import com.example.dto.UserDTO;
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.util.List;
 
+/**
+ * Handles all database operations for user accounts.
+ * Uses Spring's JdbcTemplate to run SQL against the H2 database.
+ * See AUTHENTICATION_DOCUMENTATION.md for full details.
+ */
 @Repository
 public class UserDAOImpl implements UserDAO {
 
@@ -23,11 +27,9 @@ public class UserDAOImpl implements UserDAO {
 
     private final RowMapper<UserDTO> rowMapper = (rs, rowNum) -> new UserDTO(
             rs.getLong("id"),
-            rs.getString("name"),
-            rs.getString("email"),
-            rs.getString("address"),
-            rs.getString("contact_number"),
-            rs.getString("password")
+            rs.getString("username"),
+            rs.getString("password"),
+            rs.getString("email")
     );
 
     public UserDAOImpl(JdbcTemplate jdbcTemplate) {
@@ -37,41 +39,37 @@ public class UserDAOImpl implements UserDAO {
 
     private void initTable() {
         try {
-            jdbcTemplate.execute("DROP TABLE IF EXISTS users");
             jdbcTemplate.execute(
-                "CREATE TABLE IF NOT EXISTS users (" +
-                "id             BIGINT AUTO_INCREMENT PRIMARY KEY, " +
-                "name           VARCHAR(255) NOT NULL, " +
-                "email          VARCHAR(255) NOT NULL UNIQUE, " +
-                "address        VARCHAR(255) NOT NULL, " +
-                "contact_number VARCHAR(15) NOT NULL, " +
-                "password       VARCHAR(255) NOT NULL" +
-                ")"
+                    "CREATE TABLE IF NOT EXISTS users (" +
+                            "id BIGINT AUTO_INCREMENT PRIMARY KEY, " +
+                            "username VARCHAR(255) NOT NULL UNIQUE, " +
+                            "password VARCHAR(255) NOT NULL, " +
+                            "email VARCHAR(255) NOT NULL" +
+                            ")"
             );
-            logger.info("User table initialized successfully");
+            logger.info("Users table initialized successfully");
         } catch (Exception e) {
-            logger.error("Failed to initialize user table: {}", e.getMessage(), e);
-            throw e;
+            logger.error("Failed to initialize users table: {}", e.getMessage(), e);
         }
     }
 
     @Override
     public UserDTO save(UserDTO user) {
-        String sql = "INSERT INTO users (name, email, address, contact_number, password) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
         try {
             KeyHolder keyHolder = new GeneratedKeyHolder();
+
             jdbcTemplate.update(connection -> {
                 PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-                ps.setString(1, user.getName());
-                ps.setString(2, user.getEmail());
-                ps.setString(3, user.getAddress());
-                ps.setString(4, user.getContactNumber());
-                ps.setString(5, user.getPassword());
+                ps.setString(1, user.getUsername());
+                ps.setString(2, user.getPassword());
+                ps.setString(3, user.getEmail());
                 return ps;
             }, keyHolder);
 
             Long generatedId = keyHolder.getKey().longValue();
             user.setId(generatedId);
+            logger.info("User registered successfully with id: {}", generatedId);
             return user;
         } catch (Exception e) {
             logger.error("Database error while saving user: {}", e.getMessage(), e);
@@ -80,35 +78,32 @@ public class UserDAOImpl implements UserDAO {
     }
 
     @Override
-    public List<UserDTO> findAll() {
-        return jdbcTemplate.query("SELECT * FROM users", rowMapper);
+    public UserDTO findByUsername(String username) {
+        try {
+            List<UserDTO> results = jdbcTemplate.query(
+                    "SELECT * FROM users WHERE username = ?", rowMapper, username);
+            if (results.isEmpty()) {
+                return null;
+            }
+            return results.get(0);
+        } catch (Exception e) {
+            logger.error("Database error while finding user '{}': {}", username, e.getMessage(), e);
+            throw e;
+        }
     }
 
     @Override
-    public UserDTO findById(Long id) {
-        List<UserDTO> results = jdbcTemplate.query("SELECT * FROM users WHERE id = ?", rowMapper, id);
-        return results.isEmpty() ? null : results.get(0);
-    }
-
-    @Override
-    public UserDTO findByEmail(String email) {
-        List<UserDTO> results = jdbcTemplate.query("SELECT * FROM users WHERE email = ?", rowMapper, email);
-        return results.isEmpty() ? null : results.get(0);
-    }
-
-    @Override
-    public UserDTO update(Long id, UserDTO user) {
-        int rows = jdbcTemplate.update(
-            "UPDATE users SET name = ?, email = ?, address = ?, contact_number = ?, password = ? WHERE id = ?",
-            user.getName(), user.getEmail(), user.getAddress(), user.getContactNumber(), user.getPassword(), id
-        );
-        if (rows == 0) return null;
-        user.setId(id);
-        return user;
-    }
-
-    @Override
-    public boolean delete(Long id) {
-        return jdbcTemplate.update("DELETE FROM users WHERE id = ?", id) > 0;
+    public UserDTO findByUsernameOrEmail(String identifier) {
+        try {
+            List<UserDTO> results = jdbcTemplate.query(
+                    "SELECT * FROM users WHERE username = ? OR email = ?", rowMapper, identifier, identifier);
+            if (results.isEmpty()) {
+                return null;
+            }
+            return results.get(0);
+        } catch (Exception e) {
+            logger.error("Database error while finding user by identifier '{}': {}", identifier, e.getMessage(), e);
+            throw e;
+        }
     }
 }

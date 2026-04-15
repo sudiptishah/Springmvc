@@ -59,7 +59,7 @@
         .then(response => response.json())
         .then(result => {
             if(result.status === 'success'){
-                window.location.href = '${pageContext.request.contextPath}/register';
+                window.location.href = '${pageContext.request.contextPath}/login';
             } else if (result.status === 'error') {
                 const message = result.message || 'Please fix the errors.';
                 const errEl = document.getElementById('errorMessage');

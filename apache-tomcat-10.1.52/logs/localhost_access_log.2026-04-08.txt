@@ -1,0 +1,15 @@
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:07:48:40 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 1587
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:07:48:46 +0545] "GET /SpringMvcHelloWorld/home HTTP/1.1" 200 4074
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:07:48:46 +0545] "GET /SpringMvcHelloWorld/style.css HTTP/1.1" 404 760
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:07:48:48 +0545] "GET /SpringMvcHelloWorld/signup HTTP/1.1" 200 3566
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:07:48:48 +0545] "GET /SpringMvcHelloWorld/css/style.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:11:41 +0545] "GET /SpringMvcHelloWorld/hello HTTP/1.1" 200 1587
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:13:34 +0545] "POST /SpringMvcHelloWorld/api/users/authlogin HTTP/1.1" 405 747
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:13:58 +0545] "POST /SpringMvcHelloWorld/api/users/auth/login HTTP/1.1" 404 784
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:14:34 +0545] "POST /SpringMvcHelloWorld/api/users/auth/login HTTP/1.1" 404 784
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:14:58 +0545] "POST /SpringMvcHelloWorld/api/users/auth/login HTTP/1.1" 404 784
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:15:03 +0545] "POST /SpringMvcHelloWorld/api/users/auth/login HTTP/1.1" 404 784
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:16:24 +0545] "POST /SpringMvcHelloWorld/api/auth/login HTTP/1.1" 200 194
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:18:04 +0545] "GET /SpringMvcHelloWorld/api/employees HTTP/1.1" 401 50
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:18:35 +0545] "GET /SpringMvcHelloWorld/api/employees HTTP/1.1" 401 50
+0:0:0:0:0:0:0:1 - - [08/Apr/2026:08:18:55 +0545] "GET /SpringMvcHelloWorld/api/employees HTTP/1.1" 200 730
