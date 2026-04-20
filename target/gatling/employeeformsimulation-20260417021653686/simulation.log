@@ -1,0 +1,53 @@
+ASSERTION	AAEDAAECAwAAAAAAAIizQA==
+ASSERTION	AAECAAIEAAAAAAAAwFdA
+RUN	com.example.gatling.EmployeeFormSimulation	employeeformsimulation	1776392213686	 	3.10.5
+USER	Register Employee	START	1776392214553
+REQUEST		Sign Up Test User	1776392214548	1776392214556	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392214561	1776392214566	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392214574
+USER	Register Employee	END	1776392214586
+USER	Register Employee	START	1776392215480
+REQUEST		Sign Up Test User	1776392215479	1776392215482	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392215483	1776392215484	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392215485
+USER	Register Employee	END	1776392215487
+USER	Register Employee	START	1776392216482
+REQUEST		Sign Up Test User	1776392216481	1776392216485	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392216485	1776392216487	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392216488
+USER	Register Employee	END	1776392216489
+USER	Register Employee	START	1776392217463
+REQUEST		Sign Up Test User	1776392217461	1776392217465	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392217466	1776392217468	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392217469
+USER	Register Employee	END	1776392217470
+USER	Register Employee	START	1776392218464
+REQUEST		Sign Up Test User	1776392218462	1776392218466	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392218467	1776392218468	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392218469
+USER	Register Employee	END	1776392218471
+USER	Register Employee	START	1776392219461
+REQUEST		Sign Up Test User	1776392219460	1776392219463	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392219464	1776392219465	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392219466
+USER	Register Employee	END	1776392219467
+USER	Register Employee	START	1776392220463
+REQUEST		Sign Up Test User	1776392220461	1776392220465	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392220466	1776392220467	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392220468
+USER	Register Employee	END	1776392220469
+USER	Register Employee	START	1776392221462
+REQUEST		Sign Up Test User	1776392221461	1776392221465	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392221466	1776392221467	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392221468
+USER	Register Employee	END	1776392221469
+USER	Register Employee	START	1776392222463
+REQUEST		Sign Up Test User	1776392222461	1776392222466	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392222466	1776392222469	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392222470
+USER	Register Employee	END	1776392222471
+USER	Register Employee	START	1776392223461
+REQUEST		Sign Up Test User	1776392223460	1776392223463	KO	j.n.ConnectException: Connection refused: getsockopt
+REQUEST		Login to Get JWT	1776392223463	1776392223465	KO	j.n.ConnectException: Connection refused: getsockopt
+ERROR	Submit Employee Form: Failed to build request: No attribute named 'jwtToken' is defined 	1776392223466
+USER	Register Employee	END	1776392223467
