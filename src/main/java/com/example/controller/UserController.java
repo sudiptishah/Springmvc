@@ -3,19 +3,22 @@ package com.example.controller;
 import com.example.security.JwtUtil;
 import com.example.service.UserService;
 import jakarta.servlet.http.HttpSession;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Handles user registration, login, and logout.
- * Stores the logged-in username and JWT token in the HTTP session.
- * See AUTHENTICATION_DOCUMENTATION.md for full details.
  */
 @Controller
 public class UserController {
@@ -28,36 +31,46 @@ public class UserController {
     @Autowired
     private JwtUtil jwtUtil;
 
-    // ==================== API REGISTER (JSON Form Submit) ====================
+    // ==================== API REGISTER (JSON) ====================
 
-    @PostMapping("/api/users")
-    @org.springframework.web.bind.annotation.ResponseBody
-    public org.springframework.http.ResponseEntity<?> registerUserApi(@org.springframework.web.bind.annotation.RequestBody java.util.Map<String, String> data) {
+    @PostMapping("/api/users/register")
+    @ResponseBody
+    public ResponseEntity<?> registerUserApi(@RequestBody Map<String, String> data) {
+
+        String username = data.get("name");
+        String password = data.get("password");
+        String email = data.get("email");
+
+        Map<String, Object> response = new HashMap<>();
+
+        // Validation
+        if (username == null || username.isBlank() ||
+            password == null || password.isBlank() ||
+            email == null || email.isBlank()) {
+
+            response.put("status", "error");
+            response.put("message", "All fields are required.");
+            return ResponseEntity.badRequest().body(response);
+        }
+
         try {
-            String username = data.get("name") != null ? data.get("name").trim() : null;
-            String password = data.get("password");
-            String email = data.get("email") != null ? data.get("email").trim() : null;
+            boolean isRegistered = userService.registerUser(username.trim(), password, email.trim());
 
-            java.util.Map<String, Object> response = new java.util.HashMap<>();
-            if (username == null || username.isBlank() || password == null || password.isBlank() || email == null || email.isBlank()) {
-                response.put("status", "error");
-                response.put("message", "Validation error: essential fields are missing.");
-                return org.springframework.http.ResponseEntity.badRequest().body(response);
-            }
-
-            if (userService.registerUser(username, password, email)) {
+            if (isRegistered) {
                 response.put("status", "success");
-                return org.springframework.http.ResponseEntity.ok(response);
+                response.put("message", "User registered successfully.");
+                return ResponseEntity.ok(response);
             } else {
                 response.put("status", "error");
-                response.put("message", "Username already exists. Please choose another.");
-                return org.springframework.http.ResponseEntity.badRequest().body(response);
+                response.put("message", "Username already exists.");
+                return ResponseEntity.badRequest().body(response);
             }
+
         } catch (Exception e) {
-            java.util.Map<String, Object> errorRes = new java.util.HashMap<>();
-            errorRes.put("status", "error");
-            errorRes.put("message", "Server error: " + e.getMessage());
-            return org.springframework.http.ResponseEntity.status(500).body(errorRes);
+            logger.error("Registration error: ", e);
+            response.put("status", "error");
+            response.put("message", "Server error.");
+            return ResponseEntity.status(500).body(response);
         }
     }
 
@@ -76,20 +89,21 @@ public class UserController {
             Model model) {
 
         if (userService.authenticate(username, password)) {
+
             session.setAttribute("loggedInUser", username);
-            // Generate a JWT token and store it in the session so that the
-            // employee form's JavaScript fetch() can send it in the Authorization
-            // header when calling JWT-protected API endpoints like /api/register.
+
+            // Generate JWT token
             String token = jwtUtil.generateToken(username);
             session.setAttribute("jwtToken", token);
-            return "redirect:/register";
+
+            return "redirect:/products/add";
         }
 
         model.addAttribute("errorMessage", "Invalid username or password.");
         return "login";
     }
 
-    // ==================== REGISTER (User Account) ====================
+    // ==================== SIGNUP PAGE ====================
 
     @GetMapping("/signup")
     public String showSignupPage() {
@@ -117,7 +131,7 @@ public class UserController {
             return "redirect:/login?registered=true";
         }
 
-        model.addAttribute("error", "Username already exists. Please choose another.");
+        model.addAttribute("error", "Username already exists.");
         return "signup";
     }
 

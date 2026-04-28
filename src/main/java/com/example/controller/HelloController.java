@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  * HelloController - handles HTTP requests and returns view names.
@@ -44,8 +45,9 @@ public class HelloController {
      * Redirects the user to the /hello page.
      */
     @GetMapping("/")
-    public String home() {
-        return "redirect:/hello";
+    public String home(Model model) {
+        model.addAttribute("products", productService.getAllProducts());
+        return "index";
     }
 
     /**
@@ -67,9 +69,13 @@ public class HelloController {
         return "hello";
     }
 
+    @Autowired
+    private com.example.service.ProductService productService;
+
     @GetMapping("/home")
-    public String index() {
-        // Return the view name - ViewResolver will resolve this to /WEB-INF/views/hello.jsp
+    public String index(Model model) {
+        model.addAttribute("products", productService.getAllProducts());
+        // Return the view name - ViewResolver will resolve this to /WEB-INF/views/index.jsp
         return "index";
     }
 }

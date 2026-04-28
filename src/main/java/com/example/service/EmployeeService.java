@@ -14,15 +14,17 @@ import java.util.List;
  * The Service layer sits between the Controller and the DAO.
  *
  * Its job is to:
- * 1. Contain business logic (any rules or processing before saving/reading data)
- * 2. Convert between Employee (used by Controller) and EmployeeDTO (used by DAO)
+ * 1. Contain business logic (any rules or processing before saving/reading
+ * data)
+ * 2. Convert between Employee (used by Controller) and EmployeeDTO (used by
+ * DAO)
  * 3. Log important events
  *
  * Why not just call the DAO directly from the Controller?
  * Separation of concerns — the Controller handles HTTP requests,
  * the Service handles business logic, and the DAO handles database access.
  */
-@Service  // Tells Spring: "This is a service class — manage it as a bean"
+@Service // Tells Spring: "This is a service class — manage it as a bean"
 public class EmployeeService {
 
     private static final Logger logger = LoggerFactory.getLogger(EmployeeService.class);
@@ -32,7 +34,8 @@ public class EmployeeService {
 
     /**
      * Constructor — Spring automatically provides the EmployeeDAOImpl instance.
-     * This is called "dependency injection" — instead of us creating objects with "new",
+     * This is called "dependency injection" — instead of us creating objects with
+     * "new",
      * Spring creates them and passes them where they're needed.
      */
     public EmployeeService(EmployeeDAO employeeDAO) {
@@ -103,8 +106,7 @@ public class EmployeeService {
                 updated.getName(),
                 updated.getEmail(),
                 updated.getContactNumber(),
-                updated.getPosition()
-        );
+                updated.getPosition());
 
         EmployeeDTO result = employeeDAO.update(id, dto);
 

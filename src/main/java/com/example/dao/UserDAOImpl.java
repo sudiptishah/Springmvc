@@ -29,8 +29,7 @@ public class UserDAOImpl implements UserDAO {
             rs.getLong("id"),
             rs.getString("username"),
             rs.getString("password"),
-            rs.getString("email")
-    );
+            rs.getString("email"));
 
     public UserDAOImpl(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -45,8 +44,7 @@ public class UserDAOImpl implements UserDAO {
                             "username VARCHAR(255) NOT NULL UNIQUE, " +
                             "password VARCHAR(255) NOT NULL, " +
                             "email VARCHAR(255) NOT NULL" +
-                            ")"
-            );
+                            ")");
             logger.info("Users table initialized successfully");
         } catch (Exception e) {
             logger.error("Failed to initialize users table: {}", e.getMessage(), e);
